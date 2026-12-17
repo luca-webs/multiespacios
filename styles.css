@@ -221,11 +221,8 @@ fieldset input:focus-visible+span{outline:3px solid var(--lime);outline-offset:2
 .about .ig:hover{background:var(--lime);border-color:var(--lime)}
 
 /* Galería en dos bloques */
-.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:32px}
-.gal img{height:auto;aspect-ratio:4/3;border-radius:18px}
-.gal img,.grid img,.mosaic img{cursor:zoom-in}
+.grid img,.mosaic img{cursor:zoom-in}
 .clips .reel{margin-top:14px}
-@media (max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal img:first-child{grid-column:1/-1}}
 
 /* Foto ampliada */
 .zoom{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:56px 12px;background:rgba(8,6,12,.95);color:var(--white)}
@@ -240,3 +237,15 @@ form>[data-f]{min-width:0}
 .err{margin-top:8px;color:#ff8a8a;font-size:1rem;font-weight:700}
 form [data-f] .hint{margin-top:4px}
 .field input[aria-invalid=true]:not([type=range]){outline:2px solid #ff8a8a}
+
+/* Galería en mosaico, con el salón en cada foto */
+.gal{display:block;column-count:3;column-gap:14px;margin-top:32px}
+.gal figure{position:relative;break-inside:avoid;margin:0 0 14px;border-radius:18px;overflow:hidden;background:var(--panel);cursor:zoom-in}
+.gal img{display:block;width:100%;height:auto;transition:transform .7s var(--ease)}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figure::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(transparent,rgba(13,11,18,.7));pointer-events:none}
+.gal figcaption{position:absolute;z-index:1;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 11px;border-radius:99px;background:rgba(13,11,18,.78);backdrop-filter:blur(6px);color:var(--white);font:700 .82rem/1 "Manrope",system-ui,sans-serif;letter-spacing:.02em;pointer-events:none}
+.gal figcaption::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--hot)}
+.gal figure[data-s=coghlan] figcaption::before{background:var(--lime)}
+.zoom .z-c{position:absolute;left:50%;bottom:22px;translate:-50% 0;padding:8px 16px;border-radius:99px;background:var(--panel);font-weight:700;font-size:.95rem}
+@media (max-width:900px){.gal{column-count:2;column-gap:10px}.gal figure{margin-bottom:10px;border-radius:14px}.gal figcaption{left:7px;bottom:7px;padding:6px 10px 6px 9px;font-size:.74rem}}

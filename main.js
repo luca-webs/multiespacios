@@ -10,8 +10,11 @@ function venue(v) {
   $$('.tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v));
   $$('.door').forEach((d) => d.classList.toggle('on', d.dataset.v === v));
   $('#stage-img').src = `assets/${ESCENA[v]}.jpg`;
+  $$('.clips [data-s]').forEach((x) => (x.hidden = x.dataset.s !== v));
+  $$('.clips .reel').forEach((r) => (r.hidden = !r.querySelector('figure:not([hidden])')));
 }
 $$('.tabs button').forEach((b) => b.addEventListener('click', () => venue(b.dataset.v)));
+venue('coghlan');
 
 // Portada: con mouse se abre al pasar por encima; con el dedo, el primer toque abre y el segundo entra.
 $$('.door').forEach((d) => {
@@ -54,7 +57,7 @@ const REGLAS = {
   nombre: (v) => (v.trim().length >= 2 ? '' : 'Escribí tu nombre.'),
   telefono: (v) => (v.replace(/\D/g, '').length >= 8 ? '' : 'Escribí un teléfono con al menos 8 números.'),
   tipo: (v) => (v ? '' : 'Elegí qué festejás.'),
-  salon: (v) => (v ? '' : 'Elegí una sede.'),
+  salon: (v) => (v ? '' : 'Elegí un salón.'),
   fecha: (v) => (!v ? 'Elegí una fecha.' : v < hoy() ? 'Elegí una fecha de hoy en adelante.' : ''),
   invitados: () => (eligioInvitados ? '' : 'Mové la barra para elegir los invitados.'),
 };
@@ -101,7 +104,7 @@ form.addEventListener('submit', (e) => {
 resumen();
 
 // Entradas al bajar.
-const piezas = $$('h2, .park .lead, .mosaic figure, .includes .lead, .build .lead, .tabs, .about>*, .planner>*, .planner-body>*, .grid img, .gal img, .reel figure, .services li, .maps article, .events, .summary, form, .end>*');
+const piezas = $$('h2, .park .lead, .mosaic figure, .includes .lead, .build .lead, .tabs, .about>*, .planner>*, .planner-body>*, .grid img, .gal figure, .reel figure, .services li, .maps article, .events, .summary, form, .end>*');
 const io = new IntersectionObserver((entries) => entries.forEach((e) => {
   if (!e.isIntersecting) return;
   e.target.classList.add('in');
@@ -229,18 +232,23 @@ form.elements.fecha.min = new Date().toLocaleDateString('en-CA');
 // Fotos que se amplían al tocar.
 const zoom = $('#zoom');
 const grande = zoom.querySelector('img');
+const etiqueta = document.createElement('p');
+etiqueta.className = 'z-c';
+zoom.append(etiqueta);
 let grupo = [];
 let actual = 0;
 function ver(i) {
   actual = (i + grupo.length) % grupo.length;
   grande.src = grupo[actual].src;
   grande.alt = grupo[actual].alt;
+  etiqueta.textContent = grupo[actual].dataset.l || '';
+  etiqueta.hidden = !etiqueta.textContent;
 }
 $$('.gal img, .grid img, .mosaic img').forEach((img) => {
   img.tabIndex = 0;
   img.setAttribute('role', 'button');
   const abrir = () => {
-    grupo = [...img.closest('.gal, .grid, .mosaic').querySelectorAll('img')];
+    grupo = [...img.closest('.gal, .grid, .mosaic').querySelectorAll('img')].filter((x) => !x.closest('[hidden]'));
     ver(grupo.indexOf(img));
     zoom.showModal();
   };
@@ -259,3 +267,4 @@ zoom.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') ver(actual - 1);
   if (e.key === 'ArrowRight') ver(actual + 1);
 });
+
