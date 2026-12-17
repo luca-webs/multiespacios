@@ -249,3 +249,4 @@ form [data-f] .hint{margin-top:4px}
 .gal figure[data-s=coghlan] figcaption::before{background:var(--lime)}
 .zoom .z-c{position:absolute;left:50%;bottom:22px;translate:-50% 0;padding:8px 16px;border-radius:99px;background:var(--panel);font-weight:700;font-size:.95rem}
 @media (max-width:900px){.gal{column-count:2;column-gap:10px}.gal figure{margin-bottom:10px;border-radius:14px}.gal figcaption{left:7px;bottom:7px;padding:6px 10px 6px 9px;font-size:.74rem}}
+.clips .tabs{margin-bottom:0}
