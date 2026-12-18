@@ -118,12 +118,22 @@ piezas.forEach((n, i) => {
 
 // Videos: se reproducen solo mientras se ven (sin sonido).
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reproducir = (v) => {
+  const p = v.play();
+  if (p && p.catch) p.catch(() => {
+    v.load();
+    v.addEventListener('canplay', () => v.play().catch(() => {}), { once: true });
+  });
+};
+$$('.reel video').forEach((v) => v.addEventListener('click', () => (v.paused ? reproducir(v) : v.pause())));
 if (!quieto) {
   const vio = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (e.isIntersecting) e.target.play().catch(() => {});
+    if (e.isIntersecting) reproducir(e.target);
     else e.target.pause();
-  }), { threshold: 0.5 });
+  }), { threshold: 0.25 });
   $$('.reel video').forEach((v) => vio.observe(v));
+} else {
+  $$('.reel video').forEach((v) => { v.controls = true; });
 }
 
 // Probá tu noche: nombre en pantalla, color y reflectores.
